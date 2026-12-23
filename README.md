@@ -4,6 +4,7 @@
 
 ### Software
 - **.NET 10 SDK** — project targets `net10.0`
+- **Microsoft SQL Server 2022** — local database server (`NusaParkDb`, Windows authentication)
 
 ### Hardware (minimum)
 - **OS**: Windows 10/11, Linux, or macOS
