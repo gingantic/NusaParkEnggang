@@ -1,0 +1,192 @@
+@page
+@{
+    ViewData["Title"] = "Status Wahana";
+}
+
+<div class="status-container">
+    <div class="status-heading">
+        <div>
+            <h4>Papan Status Wahana</h4>
+            <p>Pantau kondisi operasional seluruh wahana Nusa Adventure Park.</p>
+        </div>
+        <span class="status-date">
+            Status Operasional
+        </span>
+    </div>
+
+    <div class="status-summary">
+        <div class="status-summary-card">
+            <span>Total Wahana</span>
+            <h3 id="totalRides">0</h3>
+        </div>
+        <div class="status-summary-card">
+            <span>Buka</span>
+            <h3 id="openRides">0</h3>
+        </div>
+        <div class="status-summary-card">
+            <span>Tutup Sementara</span>
+            <h3 id="closedRides">0</h3>
+        </div>
+        <div class="status-summary-card">
+            <span>Dalam Perbaikan</span>
+            <h3 id="repairRides">0</h3>
+        </div>
+    </div>
+
+    <div class="ride-grid">
+        <div class="ride-card">
+            <h5>Bianglala Senja</h5>
+            <span class="ride-category">Keluarga</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Kereta Luncur Kilat</h5>
+            <span class="ride-category">Ekstrem</span>
+            <span class="ride-status repair">Dalam Perbaikan</span>
+        </div>
+        <div class="ride-card">
+            <h5>Arung Jeram Liar</h5>
+            <span class="ride-category">Air</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Kapal Ayun</h5>
+            <span class="ride-category">Ekstrem</span>
+            <span class="ride-status closed">Tutup Sementara</span>
+        </div>
+        <div class="ride-card">
+            <h5>Menara Jatuh</h5>
+            <span class="ride-category">Ekstrem</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Komidi Putar</h5>
+            <span class="ride-category">Anak</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Mobil Senggol</h5>
+            <span class="ride-category">Keluarga</span>
+            <span class="ride-status repair">Dalam Perbaikan</span>
+        </div>
+        <div class="ride-card">
+            <h5>Rumah Cermin</h5>
+            <span class="ride-category">Keluarga</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Cangkir Putar</h5>
+            <span class="ride-category">Anak</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Kereta Mini</h5>
+            <span class="ride-category">Anak</span>
+            <span class="ride-status closed">Tutup Sementara</span>
+        </div>
+        <div class="ride-card">
+            <h5>Seluncur Air</h5>
+            <span class="ride-category">Air</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+        <div class="ride-card">
+            <h5>Gokart Nusa</h5>
+            <span class="ride-category">Keluarga</span>
+            <span class="ride-status open">Buka</span>
+        </div>
+    </div>
+    <p class="status-note"> * Status pada halaman ini masih berupa data simulasi. </p>
+</div>
+
+
+@section Scripts {
+    <script>
+        // Ambil data laporan kerusakan
+        const allReports = JSON.parse(
+            localStorage.getItem("reports") || "[]"
+        );
+
+        // Ambil data inspeksi harian
+        const allInspections = JSON.parse(
+            localStorage.getItem("inspections") || "[]"
+        );
+
+        // Mendapatkan tanggal lokal hari ini
+        function getTodayDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        const today = getTodayDate();
+
+        // Ambil seluruh kartu wahana
+        const rideCards = document.querySelectorAll(".ride-card");
+
+        rideCards.forEach(function (card) {
+            const rideName = card.querySelector("h5").textContent.trim();
+            const statusElement = card.querySelector(".ride-status");
+
+            // Ambil laporan milik wahana
+            const rideReports = allReports.filter(report =>
+                report.ride === rideName
+            );
+
+            // Periksa laporan yang belum selesai
+            const hasRepair = rideReports.some(report =>
+                report.status === "Dalam perbaikan"
+            );
+
+            const hasReported = rideReports.some(report =>
+                report.status === "Dilaporkan"
+            );
+
+            // Ambil inspeksi wahana pada hari ini
+            const todayInspection = allInspections.find(inspection =>
+                inspection.ride === rideName &&
+                inspection.date === today
+            );
+
+            // Tentukan status wahana
+            if (hasRepair) {
+                statusElement.textContent = "Dalam Perbaikan";
+                statusElement.className = "ride-status repair";
+            }
+            else if (hasReported) {
+                statusElement.textContent = "Tutup Sementara";
+                statusElement.className = "ride-status closed";
+            }
+            else if (!todayInspection) {
+                statusElement.textContent = "Tutup Sementara";
+                statusElement.className = "ride-status closed";
+            }
+            else if (todayInspection.status === "Tidak Layak") {
+                statusElement.textContent = "Tutup Sementara";
+                statusElement.className = "ride-status closed";
+            }
+            else if (todayInspection.status === "Layak") {
+                statusElement.textContent = "Buka";
+                statusElement.className = "ride-status open";
+            }
+            else {
+                statusElement.textContent = "Tutup Sementara";
+                statusElement.className = "ride-status closed";
+            }
+        });
+
+        // Hitung ulang ringkasan
+        const totalRides = rideCards.length;
+        const openRides = document.querySelectorAll(".ride-status.open").length;
+        const closedRides = document.querySelectorAll(".ride-status.closed").length;
+        const repairRides = document.querySelectorAll(".ride-status.repair").length;
+
+        // Tampilkan ringkasan
+        document.getElementById("totalRides").textContent = totalRides;
+        document.getElementById("openRides").textContent = openRides;
+        document.getElementById("closedRides").textContent = closedRides;
+        document.getElementById("repairRides").textContent = repairRides;
+    </script>
+}

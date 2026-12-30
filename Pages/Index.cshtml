@@ -1,10 +1,330 @@
 ﻿@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Inspeksi Harian";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="inspection-container">
+    <!-- Page Title -->
+    <div class="inspection-heading">
+        <div>
+            <h4>Inspeksi Harian</h4>
+            <p>Periksa kondisi wahana sebelum beroperasi.</p>
+        </div>
+        <span class="inspection-date">
+            25 Desember 2026
+        </span>
+    </div>
+
+    <!-- Inspection Card -->
+    <div class="inspection-card">
+        <!-- Ride Image -->
+        <div class="ride-image">
+            <img id="selectedRideImage"
+                src=""
+                alt="Gambar wahana"
+                class="ride-photo"
+                style="display: none;" />
+
+            <div class="ride-image-overlay">
+                <span id="selectedRideName">Pilih Wahana</span>
+            </div>
+        </div>
+
+        <!-- Ride Selection -->
+        <div class="form-group-custom">
+            <label for="ride">Wahana</label>
+            <select id="ride" class="form-select">
+                <option value="">-- Pilih Wahana --</option>
+                <option value="W01">W01 - Bianglala Senja</option>
+                <option value="W02">W02 - Kereta Luncur Kilat</option>
+                <option value="W03">W03 - Arung Jeram Liar</option>
+                <option value="W04">W04 - Kapal Ayun</option>
+                <option value="W05">W05 - Menara Jatuh</option>
+                <option value="W06">W06 - Komidi Putar</option>
+                <option value="W07">W07 - Mobil Senggol</option>
+                <option value="W08">W08 - Rumah Cermin</option>
+                <option value="W09">W09 - Cangkir Putar</option>
+                <option value="W10">W10 - Kereta Mini</option>
+                <option value="W11">W11 - Seluncur Air</option>
+                <option value="W12">W12 - Gokart Nusa</option>
+            </select>
+        </div>
+
+
+        <!-- Inspection Checklist -->
+        <div class="inspection-checklist">
+            <div class="inspection-row">
+                <span>Sabuk pengaman</span>
+                <div class="inspection-options">
+                    <label>
+                        <input type="radio" name="safety" value="OK" required />
+                        OK
+                    </label>
+                    <label>
+                        <input type="radio" name="safety" value="Tidak" required />
+                        Tidak
+                    </label>
+                </div>
+            </div>
+
+            <div class="inspection-row">
+                <span>Sistem rem</span>
+                <div class="inspection-options">
+                    <label>
+                        <input type="radio" name="brake" value="OK" required />
+                        OK
+                    </label>
+                    <label>
+                        <input type="radio" name="brake" value="Tidak" required />
+                        Tidak
+                    </label>
+                </div>
+            </div>
+
+            <div class="inspection-row">
+                <span>Kebersihan</span>
+                <div class="inspection-options">
+                    <label>
+                        <input type="radio" name="cleanliness" value="OK" required />
+                        OK
+                    </label>
+                    <label>
+                        <input type="radio" name="cleanliness" value="Tidak" required/>
+                        Tidak
+                    </label>
+                </div>
+            </div>
+
+            <div class="inspection-row">
+                <span>Rambu peringatan</span>
+                <div class="inspection-options">
+                    <label>
+                        <input type="radio" name="warning" value="OK" required />
+                        OK
+                    </label>
+                    <label>
+                        <input type="radio" name="warning" value="Tidak" required/>
+                        Tidak
+                    </label>
+                </div>
+            </div>
+
+            <div class="inspection-row">
+                <span>Uji tanpa penumpang</span>
+                <div class="inspection-options">
+                    <label>
+                        <input type="radio" name="test" value="OK" required />
+                        OK
+                    </label>
+                    <label>
+                        <input type="radio" name="test" value="Tidak" required/>
+                        Tidak
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group-custom">
+            <label for="notes">Catatan</label>
+            <textarea
+                id="notes"
+                class="form-control"
+                rows="3"
+                placeholder="Masukkan catatan hasil inspeksi..."></textarea>
+        </div>
+
+        <div id="inspectionResult" class="inspection-result">
+            Hasil inspeksi akan muncul di sini.
+            <ul id="failedItemsList" class="failed-items-list"></ul>
+        </div>
+        <!-- Submit Button -->
+        <div class="inspection-actions">
+            <button type="button" id="checkInspection" class="btn-save-inspection">
+                Periksa Hasil →
+            </button>
+        </div>
+    </div>
 </div>
+
+
+
+@section Scripts {
+    <script>
+        const rideSelect = document.getElementById("ride");
+        const selectedRideName = document.getElementById("selectedRideName");
+        const selectedRideImage = document.getElementById("selectedRideImage");
+
+        // Daftar gambar berdasarkan ID wahana
+        const rideImages = {
+            "W01": "/images/bianglala.jpeg",
+            "W02": "/images/kereta.jpeg",
+            "W03": "/images/arung.jpeg",
+            "W04": "/images/kapal.jpeg",
+            "W05": "/images/menara.jpeg",
+            "W06": "/images/komidi.jpeg",
+            "W07": "/images/mobil.jpeg",
+            "W08": "/images/rumah.jpeg",
+            "W09": "/images/cangkir.jpeg",
+            "W10": "/images/mini.jpeg",
+            "W11": "/images/niagara.jpeg",
+            "W12": "/images/gokart.jpeg"
+        };
+
+        // Memperbarui gambar dan nama wahana
+        rideSelect.addEventListener("change", function () {
+            const selectedOption = rideSelect.options[rideSelect.selectedIndex];
+            if (rideSelect.value !== "") {
+                selectedRideName.textContent = selectedOption.text;
+                selectedRideImage.src = rideImages[rideSelect.value];
+                selectedRideImage.style.display = "block";
+            } 
+            else {
+                selectedRideName.textContent = "Pilih Wahana";
+                selectedRideImage.src = "";
+                selectedRideImage.style.display = "none";
+            }
+        });
+
+        // Menghasilkan tanggal lokal YYYY-MM-DD
+        function getTodayDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        // Menampilkan hasil inspeksi
+        function setInspectionResult(message, status) {
+            const result = document.getElementById("inspectionResult");
+            result.textContent = message;
+            result.classList.remove("result-success", "result-danger", "result-warning");
+            result.classList.add(status);
+        }
+
+        document.getElementById("checkInspection")
+            .addEventListener("click", function () {
+
+                // Validasi pilihan wahana
+                if (rideSelect.value === "") {
+                    setInspectionResult("Mohon pilih wahana terlebih dahulu.", "result-warning");
+                    return;
+                }
+
+                const selectedOption = rideSelect.options[rideSelect.selectedIndex];
+                const rideName = selectedOption.text.split(" - ")[1];
+                const today = getTodayDate();
+
+                // Ambil data inspeksi sebelumnya
+                const inspections = JSON.parse(
+                    localStorage.getItem("inspections") || "[]"
+                );
+
+                // Cek apakah wahana sudah diinspeksi hari ini
+                const alreadyInspected = inspections.some(inspection =>
+                    inspection.ride === rideName &&
+                    inspection.date === today
+                );
+
+                if (alreadyInspected) {
+                    setInspectionResult("Wahana ini sudah diinspeksi hari ini.", "result-warning");
+                    return;
+                }
+
+                // Daftar komponen inspeksi
+                const items = [
+                    { name: "Sabuk pengaman", key: "safety" },
+                    { name: "Sistem rem", key: "brake" },
+                    { name: "Kebersihan", key: "cleanliness" },
+                    { name: "Rambu peringatan", key: "warning" },
+                    { name: "Uji tanpa penumpang", key: "test" }
+                ];
+
+                const failedItems = [];
+                const unansweredItems = [];
+
+                // Memeriksa setiap komponen
+                items.forEach(function (item) {
+                    const selected = document.querySelector(
+                        `input[name="${item.key}"]:checked`
+                    );
+
+                    if (!selected) {
+                        unansweredItems.push(item.name);
+                    }
+                    else if (selected.value === "Tidak") {
+                        failedItems.push(item.name);
+                    }
+                });
+
+                // Semua checklist wajib dijawab
+                if (unansweredItems.length > 0) {
+                    setInspectionResult("Mohon lengkapi pemeriksaan: " + unansweredItems.join(", "), "result-warning");
+                    return;
+                }
+
+                // Menentukan hasil inspeksi
+                const inspectionStatus = failedItems.length > 0 ? "Tidak Layak" : "Layak";
+                const completedAt = new Date().toISOString();
+
+                // Membuat data inspeksi
+                const newInspection = {
+                    id: "INSP-" + Date.now(),
+                    ride: rideName,
+                    date: today,
+                    completedAt: completedAt,
+                    inspectorName: sessionStorage.getItem("userName"),
+                    inspectorRole: sessionStorage.getItem("userRoleName"),
+                    status: inspectionStatus,
+                    failedItems: failedItems
+                };
+
+                // Simpan hasil inspeksi
+                inspections.push(newInspection);
+
+                localStorage.setItem("inspections", JSON.stringify(inspections));
+
+                // Jika Tidak Layak, buat laporan otomatis
+                if (inspectionStatus === "Tidak Layak") {
+                    const reports = JSON.parse(
+                        localStorage.getItem("reports") || "[]"
+                    );
+
+                    const reportId = "LP-" + String(reports.length + 1).padStart(3, "0");
+                    const reportDate = new Date().toLocaleDateString("id-ID",
+                        {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric"
+                        }
+                    );
+
+                    const newReport = {
+                        id: reportId,
+                        ride: rideName,
+                        date: reportDate,
+                        createdAt: completedAt,
+                        source: "Operator",
+                        reporterName: sessionStorage.getItem("userName"),
+                        reporterRole: sessionStorage.getItem("userRoleName"),
+                        description: "Hasil inspeksi harian tidak layak. Komponen bermasalah: " + failedItems.join(", "),
+                        category: "",
+                        severity: "",
+                        level: "-",
+                        status: "Dilaporkan"
+                    };
+
+                    reports.push(newReport);
+                    localStorage.setItem("reports", JSON.stringify(reports));
+
+                    setInspectionResult("TIDAK LAYAK. Laporan kerusakan " + reportId + " berhasil dibuat. Komponen bermasalah: " + failedItems.join(", "), "result-danger");
+                }
+                else {
+                    setInspectionResult("LAYAK. Semua pemeriksaan berhasil. Hasil inspeksi berhasil disimpan.", "result-success");
+                }
+            });
+    </script>
+}

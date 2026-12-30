@@ -1,0 +1,305 @@
+@page
+@{
+    ViewData["Title"] = "Laporan Kerusakan";
+}
+
+<div class="report-container">
+    <div class="report-heading">
+        <div>
+            <h4>Laporan Kerusakan</h4>
+            <p>Kelola dan pantau laporan kerusakan wahana.</p>
+        </div>
+        <a asp-page="/BuatLaporan" id="createReportButton" class="btn-new-report"> + Buat Laporan </a>
+    </div>
+
+    <div class="report-summary">
+        <div class="summary-card">
+            <span>Total Laporan</span>
+            <h3 id="totalReports">0</h3>
+        </div>
+        <div class="summary-card">
+            <span>Dilaporkan</span>
+            <h3 id="reportedCount">0</h3>
+        </div>
+        <div class="summary-card">
+            <span>Dalam Perbaikan</span>
+            <h3 id="repairCount">0</h3>
+        </div>
+        <div class="summary-card">
+            <span>Selesai</span>
+            <h3 id="completedCount">0</h3>
+        </div>
+    </div>
+    
+    <div class="report-card">
+        <div class="report-filter">
+            <input
+                type="text"
+                id="searchReport"
+                class="form-control"
+                placeholder="Cari ID atau nama wahana..." />
+
+            <select id="filterStatus"class="form-select">
+                <option value="">Semua Status</option>
+                <option value="Dilaporkan">Dilaporkan</option>
+                <option value="Dalam perbaikan">Dalam perbaikan</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+        </div>
+        <div class="table-responsive">
+            <table class="table report-table">
+                <thead>
+                    <tr>
+                        <th>ID Laporan</th>
+                        <th>Wahana</th>
+                        <th>Tanggal</th>
+                        <th>Sumber</th>
+                        <th>Nama Pelapor</th>
+                        <th>Teknisi Penanganan</th>
+                        <th>Kategori</th>
+                        <th>Prioritas</th>
+                        <th>Status</th>
+                        <th>Tanggal Selesai</th>
+                        <th>Durasi Penanganan (Jam)</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTableBody">
+                    <tr>
+                        <td colspan="12" class="empty-report">
+                            Memuat laporan...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Data dummy laporan
+        const reports = [
+            {
+                id: "LP-001",
+                ride: "Bianglala Senja",
+                date: "25 Des 2026",
+                source: "Operator",
+                category: "Mekanik",
+                level: "Tinggi",
+                status: "Dilaporkan"
+            },
+            {
+                id: "LP-002",
+                ride: "Kereta Luncur Kilat",
+                date: "25 Des 2026",
+                source: "Operator",
+                category: "Elektrikal",
+                level: "Sedang",
+                status: "Dalam perbaikan"
+            },
+            {
+                id: "LP-003",
+                ride: "Arung Jeram Liar",
+                date: "24 Des 2026",
+                source: "Pengunjung",
+                category: "Fasilitas",
+                level: "Rendah",
+                status: "Selesai"
+            },
+            {
+                id: "LP-004",
+                ride: "Menara Jatuh",
+                date: "24 Des 2026",
+                source: "Operator",
+                category: "Mekanik",
+                level: "Tinggi",
+                status: "Dalam perbaikan"
+            },
+            {
+                id: "LP-005",
+                ride: "Gokart Nusa",
+                date: "23 Des 2026",
+                source: "Pengunjung",
+                category: "Keselamatan",
+                level: "Tinggi",
+                status: "Dilaporkan"
+            }
+        ];
+
+        // Ambil data laporan dari localStorage
+        const savedReports = JSON.parse(
+            localStorage.getItem("reports") || "null"
+        );
+
+        if (savedReports === null) {
+            // Simpan data dummy sebagai data awal
+            localStorage.setItem("reports", JSON.stringify(reports));
+        } else {
+            // Gunakan data yang sudah tersimpan
+            reports.length = 0;
+            reports.push(...savedReports);
+        }
+
+        // Ambil elemen HTML
+        const tableBody = document.getElementById("reportTableBody");
+        const searchInput = document.getElementById("searchReport");
+        const statusFilter = document.getElementById("filterStatus");
+
+        // Mengatur tombol berdasarkan role pengguna
+        const currentRole = sessionStorage.getItem("userRole");
+        const createReportButton = document.getElementById("createReportButton");
+        if (currentRole !== "operator") {
+            createReportButton.style.display = "none";
+        }
+
+        // Menampilkan data ke tabel
+        function displayReports(data) {
+            tableBody.innerHTML = "";
+            if (data.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="12" class="empty-report">
+                            Tidak ada laporan yang ditemukan.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            data.forEach(function (report) {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${report.id}</td>
+                    <td>${report.ride}</td>
+                    <td>${report.date}</td>
+                    <td>${report.source}</td>
+                    <td>${report.reporterName || "-"}</td>
+                    <td>
+                        ${report.startedByName
+                            ? "Mulai: " + report.startedByName
+                            : "-"}
+                        <br>
+                        ${report.completedByName
+                            ? "Selesai: " + report.completedByName
+                            : ""}
+                    </td>
+                    <td>${report.category}</td>
+                    <td>
+                        <span class="level-badge-level-${report.level.toLowerCase()}"> ${report.level} </span>
+                    </td>
+                    <td>
+                        <span class="status-badge status-${report.status.toLowerCase().replaceAll(" ", "-")}"> ${report.status} </span>
+                    </td>
+                    <td>
+                        ${report.completedAt
+                            ? new Date(report.completedAt).toLocaleString("id-ID", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            })
+                            : "-"}
+                    </td>
+                    <td>
+                        ${report.durationHours !== undefined
+                            ? report.durationHours + " jam"
+                            : "-"}
+                    </td>
+                `;
+
+                // Kolom aksi
+                const actionCell = document.createElement("td");
+                if (currentRole === "teknisi") {
+                    if (report.status === "Dilaporkan") {
+                        actionCell.innerHTML = `
+                            <button class="btn-action-report">
+                                Mulai Perbaikan
+                            </button>
+                        `;
+                    } 
+                    else if (report.status === "Dalam perbaikan") {
+                        actionCell.innerHTML = `
+                            <button class="btn-action-report">
+                                Tandai Selesai
+                            </button>
+                        `;
+                    }
+                }
+
+                const actionButton = actionCell.querySelector("button");
+                if (actionButton) {
+                    actionButton.addEventListener("click", function () {updateReportStatus(report.id);});
+                }
+                row.appendChild(actionCell);
+                tableBody.appendChild(row);
+            });
+        }
+
+        function updateReportStatus(reportId) {
+            const report = reports.find(r => r.id === reportId);
+            if (!report || currentRole !== "teknisi") {
+                return;
+            }
+
+            if (report.status === "Dilaporkan") {
+                report.status = "Dalam perbaikan";
+                report.startedAt = new Date().toISOString();
+                report.startedByName = sessionStorage.getItem("userName");
+                report.startedByRole = sessionStorage.getItem("userRoleName");
+            }
+            else if (report.status === "Dalam perbaikan") {
+                report.status = "Selesai";
+
+                // Catat waktu laporan selesai
+                report.completedAt = new Date().toISOString();
+
+                report.completedByName = sessionStorage.getItem("userName");
+                report.completedByRole = sessionStorage.getItem("userRoleName");
+                
+                // Hitung durasi penanganan dalam jam
+                if (report.createdAt) {
+                    const startTime = new Date(report.createdAt);
+                    const endTime = new Date(report.completedAt);
+                    const durationMs = endTime - startTime;
+                    report.durationHours = Number((durationMs / (1000 * 60 * 60)).toFixed(2));
+                }
+            }
+
+            // Simpan seluruh data laporan terbaru
+            localStorage.setItem(
+                "reports",
+                JSON.stringify(reports)
+            );
+
+            // Perbarui tabel dan ringkasan
+            filterReports();
+            updateSummary();
+        }
+
+        // Menghitung ringkasan laporan
+        function updateSummary() {
+            document.getElementById("totalReports").textContent = reports.length;
+            document.getElementById("reportedCount").textContent = reports.filter(r => r.status === "Dilaporkan").length;
+            document.getElementById("repairCount").textContent = reports.filter(r => r.status === "Dalam perbaikan").length;
+            document.getElementById("completedCount").textContent = reports.filter(r => r.status === "Selesai").length;
+        }
+
+        // Fitur pencarian dan filter
+        function filterReports() {
+            const keyword = searchInput.value.toLowerCase();
+            const selectedStatus = statusFilter.value;
+            const filteredReports = reports.filter(function (report) {
+                const matchesSearch = report.id.toLowerCase().includes(keyword) || report.ride.toLowerCase().includes(keyword);
+                const matchesStatus = selectedStatus === "" || report.status === selectedStatus;
+                return matchesSearch && matchesStatus;
+            });
+            displayReports(filteredReports);
+        }
+        searchInput.addEventListener("input", filterReports);
+        statusFilter.addEventListener("change", filterReports);
+        displayReports(reports);
+        updateSummary();
+    </script>
+}

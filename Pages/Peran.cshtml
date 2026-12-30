@@ -1,0 +1,153 @@
+@page
+@{
+    ViewData["Title"] = "Pilih Peran";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nusa Adventure Park - Pilih Peran</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/login.css" />
+</head>
+
+<body class="login-page">
+    <div class="login-wrapper">
+        <!-- Panel kiri -->
+        <div class="login-illustration">
+            <div class="illustration-content">
+                <h1>Permudah pantauan kesiapan wahana.</h1>
+                <p>
+                    Kelola inspeksi harian, laporan kerusakan, dan status
+                    operasional seluruh wahana secara terpadu dalam satu aplikasi.
+                </p>
+            </div>
+            <img src="~/images/staff.png"
+                 alt="Ilustrasi petugas Nusa Adventure Park"
+                 class="staff-image" />
+        </div>
+
+        <!-- Panel kanan -->
+        <div class="login-selection">
+            <div class="login-brand">
+                <span class="brand-icon">✿</span>
+                <span>Nusa Adventure Park</span>
+            </div>
+            <div class="selection-heading">
+                <h2>Pilih Peran</h2>
+                <p>Masuk langsung sesuai tugas Anda</p>
+            </div>
+            <div class="mb-3">
+                <label for="userNameInput" class="form-label">Nama Pengguna</label>
+                <input type="text"
+                    id="userNameInput"
+                    class="form-control"
+                    placeholder="Masukkan nama Anda"
+                    autocomplete="name" />
+            </div>
+            <div class="role-list">
+                <button type="button" class="role-card selected"
+                        data-role="operator"
+                        data-page="/Index"
+                        data-label="Operator Wahana">
+                    <span class="role-icon operator-icon">O</span>
+                    <span class="role-info">
+                        <strong>Operator Wahana</strong>
+                        <small>Inspeksi harian & laporan kerusakan</small>
+                    </span>
+                    <span class="role-check">✓</span>
+                </button>
+                <button type="button" class="role-card"
+                        data-role="teknisi"
+                        data-page="/LaporanAktif"
+                        data-label="Teknisi">
+                    <span class="role-icon technician-icon">T</span>
+                    <span class="role-info">
+                        <strong>Teknisi</strong>
+                        <small>Tangani laporan aktif & perbaikan</small>
+                    </span>
+                    <span class="role-check">✓</span>
+                </button>
+                <button type="button" class="role-card"
+                        data-role="manajer"
+                        data-page="/StatusWahana"
+                        data-label="Manajer Operasional">
+                    <span class="role-icon manager-icon">M</span>
+                    <span class="role-info">
+                        <strong>Manajer Operasional</strong>
+                        <small>Pantau kondisi wahana & prioritas</small>
+                    </span>
+                    <span class="role-check">✓</span>
+                </button>
+                <button type="button" class="role-card"
+                        data-role="loket"
+                        data-page="/StatusWahana"
+                        data-label="Petugas Loket">
+                    <span class="role-icon cashier-icon">L</span>
+                    <span class="role-info">
+                        <strong>Petugas Loket</strong>
+                        <small>Pantau status buka dan tutup wahana</small>
+                    </span>
+                    <span class="role-check">✓</span>
+                </button>
+            </div>
+
+            <button type="button" id="loginButton" class="login-button">
+                Masuk sebagai Operator Wahana →
+            </button>
+
+            <div class="priority-link">
+                Ingin cek bobot skor?
+                <a asp-page="/AturanPrioritas">Lihat Aturan Prioritas</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const roleCards = document.querySelectorAll(".role-card");
+        const loginButton = document.getElementById("loginButton");
+        const userNameInput = document.getElementById("userNameInput");
+        let selectedPage = "/Index";
+        let selectedRole = "Operator Wahana";
+        let selectedRoleKey = "operator";
+
+        // Memilih peran
+        roleCards.forEach(function (card) {
+            card.addEventListener("click", function () {
+                roleCards.forEach(function (item) {
+                    item.classList.remove("selected");
+                });
+                card.classList.add("selected");
+                selectedPage = card.dataset.page;
+                selectedRole = card.dataset.label;
+                selectedRoleKey = card.dataset.role;
+                loginButton.textContent = "Masuk sebagai " + selectedRole + " →";
+            });
+        });
+
+        // Proses masuk
+        loginButton.addEventListener("click", function () {
+            const userName = userNameInput.value.trim();
+
+            // Validasi nama
+            if (userName === "") {
+                alert("Silakan masukkan nama Anda terlebih dahulu.");
+                userNameInput.focus();
+                return;
+            }
+
+            // Simpan identitas pengguna
+            sessionStorage.setItem("userName", userName);
+            sessionStorage.setItem("userRole", selectedRoleKey);
+            sessionStorage.setItem("userRoleName", selectedRole);
+
+            // Masuk ke halaman sesuai peran
+            window.location.href = selectedPage;
+        });
+    </script>
+</body>
+</html>

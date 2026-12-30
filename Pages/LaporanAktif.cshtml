@@ -1,0 +1,292 @@
+@page
+@{
+    ViewData["Title"] = "Laporan Aktif";
+}
+
+<div class="active-report-container">
+    <div class="active-report-heading">
+        <div>
+            <h4>Laporan Aktif</h4>
+            <p>Pantau laporan kerusakan yang masih membutuhkan penanganan.</p>
+        </div>
+        <span class="active-report-label">Belum Selesai</span>
+    </div>
+
+    <div class="active-report-summary">
+        <div class="active-summary-card">
+            <span>Total Laporan Aktif</span>
+            <h3 id="totalActiveReports">0</h3>
+        </div>
+        <div class="active-summary-card">
+            <span>Dilaporkan</span>
+            <h3 id="activeReportedCount">0</h3>
+        </div>
+        <div class="active-summary-card">
+            <span>Dalam Perbaikan</span>
+            <h3 id="activeRepairCount">0</h3>
+        </div>
+    </div>
+
+    <div class="active-report-card">
+        <div class="active-report-card-heading">
+            <h5>Daftar Laporan yang Memerlukan Penanganan</h5>
+            <p>Berikut laporan kerusakan yang belum berstatus selesai.</p>
+        </div>
+        <div class="table-responsive">
+            <table class="table active-report-table">
+                <thead>
+                    <tr>
+                        <th>ID Laporan</th>
+                        <th>Wahana</th>
+                        <th>Kategori</th>
+                        <th>Tingkat Kerusakan</th>
+                        <th>Prioritas</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="activeReportTableBody">
+                    <tr>
+                        <td colspan="8" class="empty-report">
+                            Memuat laporan...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="active-report-note">
+        * Data laporan pada halaman ini masih berupa simulasi.
+    </p>
+</div>
+
+@section Scripts {
+    <script>
+        // Data kapasitas wahana
+        const rideCapacities = {
+            "Bianglala Senja": 48,
+            "Kereta Luncur Kilat": 24,
+            "Arung Jeram Liar": 36,
+            "Kapal Ayun": 40,
+            "Menara Jatuh": 16,
+            "Komidi Putar": 30,
+            "Mobil Senggol": 20,
+            "Rumah Cermin": 25,
+            "Cangkir Putar": 24,
+            "Kereta Mini": 40,
+            "Seluncur Air": 10,
+            "Gokart Nusa": 12
+        };
+
+        // Ambil seluruh laporan dari localStorage
+        const allReports = JSON.parse(
+            localStorage.getItem("reports") || "[]"
+        );
+
+        // Tampilkan hanya laporan yang belum selesai
+        const activeReports = allReports.filter(report =>
+            report.status !== "Selesai"
+        );
+
+        // Menghitung prioritas laporan
+        function calculatePriority(report) {
+            // Kategori Keselamatan selalu prioritas Tinggi
+            if (report.category === "Keselamatan") {
+                report.priority = "Tinggi";
+                return report.priority;
+            }
+
+            // Belum diklasifikasi, belum bisa dihitung
+            if (!report.category || !report.severity) {
+                report.priority = "-";
+                return report.priority;
+
+            }
+
+            let score = 0;
+
+            // Poin tingkat kerusakan
+            if (report.severity === "Ringan") score += 1;
+            else if (report.severity === "Sedang") score += 2;
+            else if (report.severity === "Berat") score += 3;
+
+            // Poin kapasitas wahana
+            const capacity = rideCapacities[report.ride] || 0;
+
+            if (capacity >= 36) score += 2;
+            else if (capacity >= 20) score += 1;
+
+            // Poin sumber laporan
+            if (report.source === "Pengunjung") {
+                score += 1;
+            }
+
+            // Menentukan prioritas akhir
+            if (score >= 5) {
+                report.priority = "Tinggi";
+            }
+            else if (score >= 3) {
+                report.priority = "Sedang";
+            }
+            else {
+                report.priority = "Rendah";
+            }
+            return report.priority;
+        }
+
+        function displayActiveReports() {
+            const tableBody = document.getElementById("activeReportTableBody");
+            const currentRole = sessionStorage.getItem("userRole");
+
+            tableBody.innerHTML = "";
+
+            activeReports.forEach(function (report) {
+                const row = document.createElement("tr");
+                const priority = calculatePriority(report);
+                row.innerHTML = `
+                    <td>${report.id}</td>
+                    <td>${report.ride}</td>
+                    <td>
+                        <select class="form-select category-select"
+                            data-id="${report.id}"
+                            ${currentRole !== "teknisi" ? "disabled" : ""}>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Mekanik" ${report.category === "Mekanik" ? "selected" : ""}>Mekanik</option>
+                            <option value="Elektrikal" ${report.category === "Elektrikal" ? "selected" : ""}>Elektrikal</option>
+                            <option value="Fasilitas" ${report.category === "Fasilitas" ? "selected" : ""}>Fasilitas</option>
+                            <option value="Keselamatan" ${report.category === "Keselamatan" ? "selected" : ""}>Keselamatan</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select class="form-select severity-select"
+                            data-id="${report.id}"
+                            ${currentRole !== "teknisi" ? "disabled" : ""}>
+                            <option value="">Pilih Tingkat</option>
+                            <option value="Ringan" ${report.severity === "Ringan" ? "selected" : ""}>Ringan</option>
+                            <option value="Sedang" ${report.severity === "Sedang" ? "selected" : ""}>Sedang</option>
+                            <option value="Berat" ${report.severity === "Berat" ? "selected" : ""}>Berat</option>
+                        </select>
+                    </td>
+                    <td>
+                        <span class="priority-badge priority-${priority.toLowerCase()}">
+                            ${priority}
+                        </span>
+                    </td>
+                    <td>${report.date}</td>
+                    <td>${report.status}</td>
+                    <td>
+                        ${currentRole === "teknisi" && report.status === "Dilaporkan"
+                            ? `<button class="btn-action-report" data-id="${report.id}" data-action="start">
+                                    Mulai Perbaikan
+                            </button>`
+                            : currentRole === "teknisi" && report.status === "Dalam perbaikan"
+                            ? `<button class="btn-action-report" data-id="${report.id}" data-action="finish">
+                                    Tandai Selesai
+                            </button>`
+                            : "-"
+                        }
+                    </td>
+                    <td>-</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            updateSummary();
+    }
+
+    // Memperbarui klasifikasi saat pilihan berubah
+    document.getElementById("activeReportTableBody")
+        .addEventListener("change", function (event) {
+
+            const reportId = event.target.dataset.id;
+            if (!reportId) return;
+            const report = activeReports.find(r => r.id === reportId);
+            if (!report) return;
+
+            // Simpan kategori yang dipilih
+            if (event.target.classList.contains("category-select")) {
+                report.category = event.target.value;
+            }
+
+            // Simpan tingkat kerusakan yang dipilih
+            if (event.target.classList.contains("severity-select")) {
+                report.severity = event.target.value;
+            }
+
+            // Hitung ulang prioritas
+            calculatePriority(report);
+
+            // Samakan nilai prioritas dengan halaman Laporan Kerusakan
+            report.level = report.priority;
+
+            // Simpan seluruh laporan ke localStorage
+            localStorage.setItem("reports", JSON.stringify(allReports));
+
+            // Perbarui tampilan tabel
+            displayActiveReports();
+        });
+    // Menangani tombol aksi teknisi
+    document.getElementById("activeReportTableBody")
+        .addEventListener("click", function (event) {
+            const button = event.target.closest("button[data-action]");
+            if (!button) return;
+            const reportId = button.dataset.id;
+            const action = button.dataset.action;
+
+            // Hanya teknisi yang boleh mengubah status
+            if (sessionStorage.getItem("userRole") !== "teknisi") {
+                return;
+            }
+            const report = allReports.find(r => r.id === reportId);
+            if (!report) return;
+
+            // Ubah status laporan
+            if (action === "start" && report.status === "Dilaporkan") {
+                report.status = "Dalam perbaikan";
+                report.startedAt = new Date().toISOString();
+                report.startedByName = sessionStorage.getItem("userName");
+                report.startedByRole = sessionStorage.getItem("userRoleName");
+            }
+            else if (action === "finish" && report.status === "Dalam perbaikan") {
+                report.status = "Selesai";
+
+                // Catat waktu laporan selesai
+                report.completedAt = new Date().toISOString();
+                report.completedByName = sessionStorage.getItem("userName");
+                report.completedByRole = sessionStorage.getItem("userRoleName");
+                // Hitung durasi penanganan dalam jam
+                if (report.createdAt) {
+                    const startTime = new Date(report.createdAt);
+                    const endTime = new Date(report.completedAt);
+                    const durationMs = endTime - startTime;
+                    report.durationHours = Number((durationMs / (1000 * 60 * 60)).toFixed(2));
+                }
+            }
+            else {
+                return;
+            }
+
+            // Simpan perubahan
+            localStorage.setItem("reports", JSON.stringify(allReports));
+
+            // Perbarui daftar laporan aktif
+            const index = activeReports.findIndex(r => r.id === reportId);
+            if (index !== -1) {
+                activeReports.splice(index, 1);
+            }
+
+            // Tampilkan ulang tabel dan ringkasan
+            displayActiveReports();
+        });
+
+    function updateSummary() {
+        document.getElementById("totalActiveReports").textContent = activeReports.length;
+        document.getElementById("activeReportedCount").textContent = activeReports.filter(r => r.status === "Dilaporkan").length;
+        document.getElementById("activeRepairCount").textContent = activeReports.filter(r => r.status === "Dalam perbaikan").length;
+    }
+
+    // Tampilkan laporan pertama kali
+    displayActiveReports();    
+    </script>
+}

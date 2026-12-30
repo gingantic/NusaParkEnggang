@@ -1,0 +1,111 @@
+@page
+@{
+    ViewData["Title"] = "Aturan Prioritas";
+}
+
+<div class="priority-container">
+    <div class="priority-heading">
+        <div>
+            <h4>Aturan Prioritas</h4>
+            <p>Panduan penentuan tingkat prioritas penanganan laporan kerusakan wahana.</p>
+        </div>
+        <span class="priority-label">Panduan Operasional</span>
+    </div>
+
+    <div class="priority-intro">
+        <h5>Bagaimana Prioritas Ditentukan?</h5>
+        <p>
+            Sistem menentukan prioritas laporan berdasarkan tingkat kerusakan,
+            kapasitas wahana, dan sumber laporan. Setiap faktor memiliki bobot
+            poin yang dijumlahkan untuk menghasilkan tingkat prioritas.
+        </p>
+        <ul>
+            <li>Kerusakan Ringan: 1 poin</li>
+            <li>Kerusakan Sedang: 2 poin</li>
+            <li>Kerusakan Berat: 3 poin</li>
+            <li>Kapasitas wahana ≥ 36: tambahan 2 poin</li>
+            <li>Kapasitas wahana 20–35: tambahan 1 poin</li>
+            <li>Laporan dari Pengunjung: tambahan 1 poin</li>
+        </ul>
+
+        <p>
+            <strong>Catatan khusus:</strong>
+            Laporan dengan kategori Keselamatan selalu mendapatkan prioritas Tinggi.
+        </p>
+    </div>
+
+    <div class="priority-grid">
+        <div class="priority-card priority-high">
+            <div class="priority-card-header">
+                <span class="priority-indicator"></span>
+                <h5>Prioritas Tinggi</h5>
+            </div>
+            <p class="priority-description">
+                Laporan dengan skor 5 atau lebih, serta seluruh laporan
+                dengan kategori Keselamatan tanpa melihat jumlah skornya.
+            </p>
+            <div class="priority-example">
+                <strong>Contoh:</strong>
+                <ul>
+                    <li>Gangguan sistem pengereman.</li>
+                    <li>Kerusakan sabuk pengaman.</li>
+                    <li>Gangguan sistem pengaman wahana.</li>
+                </ul>
+            </div>
+            <span class="priority-action">
+                Penanganan: Segera
+            </span>
+        </div>
+
+        <div class="priority-card priority-medium">
+            <div class="priority-card-header">
+                <span class="priority-indicator"></span>
+                <h5>Prioritas Sedang</h5>
+            </div>
+            <p class="priority-description">
+                Laporan dengan total skor antara 3 hingga 4 poin.
+                Kerusakan perlu ditangani berdasarkan tingkat urgensi.
+            </p>
+            <div class="priority-example">
+                <strong>Contoh:</strong>
+                <ul>
+                    <li>Gangguan sistem pencahayaan.</li>
+                    <li>Kerusakan komponen pendukung.</li>
+                    <li>Gangguan fasilitas wahana.</li>
+                </ul>
+            </div>
+            <span class="priority-action">
+                Penanganan: Terjadwal
+            </span>
+        </div>
+
+        <div class="priority-card priority-low">
+            <div class="priority-card-header">
+                <span class="priority-indicator"></span>
+                <h5>Prioritas Rendah</h5>
+            </div>
+            <p class="priority-description">
+                Laporan dengan total skor 2 poin atau kurang,
+                yang memiliki tingkat urgensi penanganan lebih rendah.
+            </p>
+            <div class="priority-example">
+                <strong>Contoh:</strong>
+                <ul>
+                    <li>Kerusakan tampilan atau dekorasi.</li>
+                    <li>Cat atau pelapis yang terkelupas.</li>
+                    <li>Kerusakan kosmetik ringan.</li>
+                </ul>
+            </div>
+            <span class="priority-action">
+                Penanganan: Sesuai Jadwal
+            </span>
+        </div>
+    </div>
+
+    <div class="priority-note">
+        <strong>Catatan:</strong>
+        Prioritas penanganan merupakan panduan operasional.
+        Kerusakan yang berkaitan dengan keselamatan harus segera dievaluasi
+        dan wahana tidak boleh dioperasikan sebelum dinyatakan aman.
+    </div>
+</div>

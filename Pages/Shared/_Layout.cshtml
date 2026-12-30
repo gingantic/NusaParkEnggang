@@ -3,46 +3,82 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - NusaParkEnggang</title>
+    <title>@ViewData["Title"] - Nusa Adventure Park</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/NusaParkEnggang.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">NusaParkEnggang</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="brand-mark">N</div>
+                <div>
+                    <h5>Nusa Adventure Park</h5>
+                    <small>Operational Dashboard</small>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+            <!-- Navigation -->
+            <p class="sidebar-section-title">MENU UTAMA</p>
+            <nav class="sidebar-menu">
+                <a asp-page="/Index" data-roles="operator" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/Index" ? "active" : "")">
+                    <span class="menu-icon">▣</span>
+                    <span>Inspeksi Harian</span>
+                </a>
+                <a asp-page="/Laporan" data-roles="operator,teknisi,manajer" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/Laporan" ? "active" : "")">
+                    <span class="menu-icon">⚠</span>
+                    <span>Laporan Kerusakan</span>
+                </a>
+                <a asp-page="/LaporanAktif" data-roles="teknisi" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/LaporanAktif" ? "active" : "")">
+                    <span class="menu-icon">▤</span>
+                    <span>Laporan Aktif</span>
+                </a>
+                <a asp-page="/StatusWahana" data-roles="manajer,loket" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/StatusWahana" ? "active" : "")">
+                    <span class="menu-icon">▦</span>
+                    <span>Papan Status</span>
+                </a>
+                <a asp-page="/AturanPrioritas" data-roles="manajer" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/AturanPrioritas" ? "active" : "")">
+                    <span class="menu-icon">⚙</span>
+                    <span>Aturan Prioritas</span>
+                </a>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="sidebar-profile">
+                <div class="profile-avatar">O</div>
+                <div class="profile-info">
+                    <strong id="sidebarUserName">Pengguna</strong>
+                    <small id="sidebarUserRole">Memuat peran...</small>
+                </div>
+                <button type="button" id="logoutButton" class="logout-button">
+                    Keluar ↗
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h5>Inspeksi &amp; Status Wahana</h5>
+                <div class="user-role">
+                    Peran: <span id="headerUserRole">Pengguna</span>
+                </div>
+            </header>
+            <!-- Page Content -->
+            <main class="page-content" role="main">
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - NusaParkEnggang - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
-
+    <!-- JavaScript -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

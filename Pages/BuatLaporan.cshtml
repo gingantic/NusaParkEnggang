@@ -1,0 +1,153 @@
+@page
+@{
+    ViewData["Title"] = "Buat Laporan Kerusakan";
+}
+
+<div class="create-report-container">
+    <!-- Page Heading -->
+    <div class="create-report-heading">
+        <div>
+            <h4>Buat Laporan Kerusakan</h4>
+            <p>Catat kerusakan wahana agar segera ditindaklanjuti oleh teknisi.</p>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="create-report-card">
+        <div class="form-card-heading">
+            <h5>Informasi Kerusakan</h5>
+            <p>Lengkapi informasi berikut dengan benar.</p>
+        </div>
+        <form id="createReportForm">
+            <!-- Pilihan Wahana -->
+            <div class="form-group-custom">
+                <label for="wahana">Nama Wahana</label>
+                <select id="wahana" class="form-select" required>
+                    <option value="">Pilih wahana</option>
+                    <option value="W01">W01 - Bianglala Senja</option>
+                    <option value="W02">W02 - Kereta Luncur Kilat</option>
+                    <option value="W03">W03 - Arung Jeram Liar</option>
+                    <option value="W04">W04 - Kapal Ayun</option>
+                    <option value="W05">W05 - Menara Jatuh</option>
+                    <option value="W06">W06 - Komidi Putar</option>
+                    <option value="W07">W07 - Mobil Senggol</option>
+                    <option value="W08">W08 - Rumah Cermin</option>
+                    <option value="W09">W09 - Cangkir Putar</option>
+                    <option value="W10">W10 - Kereta Mini</option>
+                    <option value="W11">W11 - Seluncur Air</option>
+                    <option value="W12">W12 - Gokart Nusa</option>
+                </select>
+            </div>
+
+            <!-- Sumber Laporan -->
+            <div class="form-group-custom">
+                <label for="sumber">Sumber Laporan</label>
+                <select id="sumber" class="form-select" required>
+                    <option value="">Pilih sumber laporan</option>
+                    <option value="Operator">Operator</option>
+                    <option value="Pengunjung">Pengunjung</option>
+                </select>
+                <small>
+                    Pilih asal informasi kerusakan yang diterima.
+                </small>
+            </div>
+
+            <!-- Deskripsi Kerusakan -->
+            <div class="form-group-custom">
+                <label for="deskripsi">Deskripsi Kerusakan</label>
+                <textarea
+                    id="deskripsi"
+                    class="form-control"
+                    rows="5"
+                    placeholder="Jelaskan kerusakan yang ditemukan..."
+                    required></textarea>
+            </div>
+
+            <!-- Informasi Status -->
+            <div class="report-info-box">
+                <strong>Status awal laporan</strong>
+                <span class="report-status-label">Dilaporkan</span>
+                <p>
+                    Setelah laporan dibuat, teknisi akan melakukan
+                    klasifikasi kategori dan tingkat kerusakan.
+                </p>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a asp-page="/Laporan" class="btn-cancel-report">
+                    Batal
+                </a>
+                <button type="submit" class="btn-submit-report">
+                    Kirim Laporan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const createReportForm = document.getElementById("createReportForm");
+        
+        createReportForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Pastikan hanya Operator yang membuat laporan
+            const currentRole = sessionStorage.getItem("userRole");
+
+            if (currentRole !== "operator") {
+                alert("Hanya Operator yang dapat membuat laporan.");
+                window.location.href = "/Laporan";
+                return;
+            }
+
+            // Ambil data dari form
+            const rideSelect = document.getElementById("wahana");
+            const source = document.getElementById("sumber").value;
+            const description = document.getElementById("deskripsi").value.trim();
+            const selectedRide = rideSelect.options[rideSelect.selectedIndex].text;
+            const rideName = selectedRide.split(" - ")[1];
+
+            // Ambil laporan yang sebelumnya tersimpan
+            const savedReports = JSON.parse(localStorage.getItem("reports") || "[]");
+
+            // Buat ID laporan otomatis
+            const reportId = "LP-" + String(savedReports.length + 1).padStart(3, "0");
+
+            // Buat tanggal laporan
+            const reportDate = new Date().toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+            // Catat waktu laporan dibuat
+            const createdAt = new Date().toISOString();
+
+            // Susun data laporan baru
+            const newReport = {
+                id: reportId,
+                ride: rideName,
+                date: reportDate,
+                createdAt: createdAt,
+                source: source,
+                reporterName: sessionStorage.getItem("userName"),
+                reporterRole: sessionStorage.getItem("userRoleName"),
+                description: description,
+                category: "",
+                severity: "",
+                level: "-",
+                status: "Dilaporkan"
+            };
+
+            // Simpan laporan
+            savedReports.push(newReport);
+            localStorage.setItem("reports", JSON.stringify(savedReports));
+            alert("Laporan berhasil dibuat!");
+
+            // Kembali ke halaman Laporan Kerusakan
+            window.location.href = "/Laporan";
+        });
+    </script>
+}
