@@ -3,99 +3,153 @@
     ViewData["Title"] = "Status Wahana";
 }
 
-<div class="status-container">
-    <div class="status-heading">
+<div class="status-container page-container">
+    <div class="status-heading page-heading">
         <div>
             <h4>Papan Status Wahana</h4>
-            <p>Pantau kondisi operasional seluruh wahana Nusa Adventure Park.</p>
         </div>
-        <span class="status-date">
-            Status Operasional
-        </span>
     </div>
 
     <div class="status-summary">
-        <div class="status-summary-card">
-            <span>Total Wahana</span>
-            <h3 id="totalRides">0</h3>
+        <div class="status-summary-card status-summary-open">
+            <div class="status-summary-top">
+                <span class="status-summary-icon open-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
+                </span>
+                <span class="status-summary-badge badge-open">Buka</span>
+            </div>
+            <h3 id="openRides">0 Buka</h3>
         </div>
-        <div class="status-summary-card">
-            <span>Buka</span>
-            <h3 id="openRides">0</h3>
+        <div class="status-summary-card status-summary-closed">
+            <div class="status-summary-top">
+                <span class="status-summary-icon closed-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9v6M15 9v6"></path></svg>
+                </span>
+                <span class="status-summary-badge badge-closed">Tutup sementara</span>
+            </div>
+            <h3 id="closedRides">0 Tutup sementara</h3>
         </div>
-        <div class="status-summary-card">
-            <span>Tutup Sementara</span>
-            <h3 id="closedRides">0</h3>
-        </div>
-        <div class="status-summary-card">
-            <span>Dalam Perbaikan</span>
-            <h3 id="repairRides">0</h3>
+        <div class="status-summary-card status-summary-repair">
+            <div class="status-summary-top">
+                <span class="status-summary-icon repair-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                </span>
+                <span class="status-summary-badge badge-repair">Dalam perbaikan</span>
+            </div>
+            <h3 id="repairRides">0 Dalam perbaikan</h3>
         </div>
     </div>
 
     <div class="ride-grid">
         <div class="ride-card">
-            <h5>Bianglala Senja</h5>
-            <span class="ride-category">Keluarga</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/bianglala.jpeg" alt="Bianglala Senja" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Bianglala Senja</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Kereta Luncur Kilat</h5>
-            <span class="ride-category">Ekstrem</span>
-            <span class="ride-status repair">Dalam Perbaikan</span>
+            <div class="ride-card-image">
+                <img src="~/images/kereta.jpeg" alt="Kereta Luncur Kilat" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Kereta Luncur Kilat</h5>
+                <span class="ride-status repair">Dalam perbaikan</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Arung Jeram Liar</h5>
-            <span class="ride-category">Air</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/arung.jpeg" alt="Arung Jeram Liar" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Arung Jeram Liar</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Kapal Ayun</h5>
-            <span class="ride-category">Ekstrem</span>
-            <span class="ride-status closed">Tutup Sementara</span>
+            <div class="ride-card-image">
+                <img src="~/images/kapal.jpeg" alt="Kapal Ayun" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Kapal Ayun</h5>
+                <span class="ride-status closed">Tutup sementara</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Menara Jatuh</h5>
-            <span class="ride-category">Ekstrem</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/menara.jpeg" alt="Menara Jatuh" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Menara Jatuh</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Komidi Putar</h5>
-            <span class="ride-category">Anak</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/komidi.jpeg" alt="Komidi Putar" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Komidi Putar</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Mobil Senggol</h5>
-            <span class="ride-category">Keluarga</span>
-            <span class="ride-status repair">Dalam Perbaikan</span>
+            <div class="ride-card-image">
+                <img src="~/images/mobil.jpeg" alt="Mobil Senggol" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Mobil Senggol</h5>
+                <span class="ride-status repair">Dalam perbaikan</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Rumah Cermin</h5>
-            <span class="ride-category">Keluarga</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/rumah.jpeg" alt="Rumah Cermin" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Rumah Cermin</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Cangkir Putar</h5>
-            <span class="ride-category">Anak</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/cangkir.jpeg" alt="Cangkir Putar" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Cangkir Putar</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Kereta Mini</h5>
-            <span class="ride-category">Anak</span>
-            <span class="ride-status closed">Tutup Sementara</span>
+            <div class="ride-card-image">
+                <img src="~/images/mini.jpeg" alt="Kereta Mini" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Kereta Mini</h5>
+                <span class="ride-status closed">Tutup sementara</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Seluncur Air</h5>
-            <span class="ride-category">Air</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/niagara.jpeg" alt="Seluncur Air" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Seluncur Air</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
         <div class="ride-card">
-            <h5>Gokart Nusa</h5>
-            <span class="ride-category">Keluarga</span>
-            <span class="ride-status open">Buka</span>
+            <div class="ride-card-image">
+                <img src="~/images/gokart.jpeg" alt="Gokart Nusa" />
+            </div>
+            <div class="ride-card-body">
+                <h5>Gokart Nusa</h5>
+                <span class="ride-status open">Buka</span>
+            </div>
         </div>
     </div>
-    <p class="status-note"> * Status pada halaman ini masih berupa data simulasi. </p>
 </div>
 
 
@@ -152,19 +206,19 @@
 
             // Tentukan status wahana
             if (hasRepair) {
-                statusElement.textContent = "Dalam Perbaikan";
+                statusElement.textContent = "Dalam perbaikan";
                 statusElement.className = "ride-status repair";
             }
             else if (hasReported) {
-                statusElement.textContent = "Tutup Sementara";
+                statusElement.textContent = "Tutup sementara";
                 statusElement.className = "ride-status closed";
             }
             else if (!todayInspection) {
-                statusElement.textContent = "Tutup Sementara";
+                statusElement.textContent = "Tutup sementara";
                 statusElement.className = "ride-status closed";
             }
             else if (todayInspection.status === "Tidak Layak") {
-                statusElement.textContent = "Tutup Sementara";
+                statusElement.textContent = "Tutup sementara";
                 statusElement.className = "ride-status closed";
             }
             else if (todayInspection.status === "Layak") {
@@ -172,21 +226,19 @@
                 statusElement.className = "ride-status open";
             }
             else {
-                statusElement.textContent = "Tutup Sementara";
+                statusElement.textContent = "Tutup sementara";
                 statusElement.className = "ride-status closed";
             }
         });
 
         // Hitung ulang ringkasan
-        const totalRides = rideCards.length;
         const openRides = document.querySelectorAll(".ride-status.open").length;
         const closedRides = document.querySelectorAll(".ride-status.closed").length;
         const repairRides = document.querySelectorAll(".ride-status.repair").length;
 
         // Tampilkan ringkasan
-        document.getElementById("totalRides").textContent = totalRides;
-        document.getElementById("openRides").textContent = openRides;
-        document.getElementById("closedRides").textContent = closedRides;
-        document.getElementById("repairRides").textContent = repairRides;
+        document.getElementById("openRides").textContent = openRides + " Buka";
+        document.getElementById("closedRides").textContent = closedRides + " Tutup sementara";
+        document.getElementById("repairRides").textContent = repairRides + " Dalam perbaikan";
     </script>
 }

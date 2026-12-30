@@ -5,20 +5,24 @@
     ViewData["Title"] = "Inspeksi Harian";
 }
 
-<div class="inspection-container">
-    <!-- Page Title -->
-    <div class="inspection-heading">
-        <div>
-            <h4>Inspeksi Harian</h4>
-            <p>Periksa kondisi wahana sebelum beroperasi.</p>
-        </div>
-        <span class="inspection-date">
-            25 Desember 2026
-        </span>
-    </div>
-
+<div class="inspection-container page-container">
     <!-- Inspection Card -->
     <div class="inspection-card">
+        <!-- Card Heading -->
+        <div class="inspection-head">
+            <div>
+                <h4>Inspeksi Harian</h4>
+                <p>Target selesai sebelum 08.30</p>
+            </div>
+            <div class="inspection-head-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+                    <path d="M9 4h6v3H9z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                </svg>
+            </div>
+        </div>
+
         <!-- Ride Image -->
         <div class="ride-image">
             <img id="selectedRideImage"
@@ -28,6 +32,7 @@
                 style="display: none;" />
 
             <div class="ride-image-overlay">
+                <span class="ride-dot"></span>
                 <span id="selectedRideName">Pilih Wahana</span>
             </div>
         </div>
@@ -52,19 +57,18 @@
             </select>
         </div>
 
-
         <!-- Inspection Checklist -->
         <div class="inspection-checklist">
             <div class="inspection-row">
                 <span>Sabuk pengaman</span>
                 <div class="inspection-options">
-                    <label>
+                    <label class="option-btn option-ok">
                         <input type="radio" name="safety" value="OK" required />
-                        OK
+                        <span>OK</span>
                     </label>
-                    <label>
+                    <label class="option-btn option-no">
                         <input type="radio" name="safety" value="Tidak" required />
-                        Tidak
+                        <span>Tidak</span>
                     </label>
                 </div>
             </div>
@@ -72,13 +76,13 @@
             <div class="inspection-row">
                 <span>Sistem rem</span>
                 <div class="inspection-options">
-                    <label>
+                    <label class="option-btn option-ok">
                         <input type="radio" name="brake" value="OK" required />
-                        OK
+                        <span>OK</span>
                     </label>
-                    <label>
+                    <label class="option-btn option-no">
                         <input type="radio" name="brake" value="Tidak" required />
-                        Tidak
+                        <span>Tidak</span>
                     </label>
                 </div>
             </div>
@@ -86,13 +90,13 @@
             <div class="inspection-row">
                 <span>Kebersihan</span>
                 <div class="inspection-options">
-                    <label>
+                    <label class="option-btn option-ok">
                         <input type="radio" name="cleanliness" value="OK" required />
-                        OK
+                        <span>OK</span>
                     </label>
-                    <label>
-                        <input type="radio" name="cleanliness" value="Tidak" required/>
-                        Tidak
+                    <label class="option-btn option-no">
+                        <input type="radio" name="cleanliness" value="Tidak" required />
+                        <span>Tidak</span>
                     </label>
                 </div>
             </div>
@@ -100,13 +104,13 @@
             <div class="inspection-row">
                 <span>Rambu peringatan</span>
                 <div class="inspection-options">
-                    <label>
+                    <label class="option-btn option-ok">
                         <input type="radio" name="warning" value="OK" required />
-                        OK
+                        <span>OK</span>
                     </label>
-                    <label>
-                        <input type="radio" name="warning" value="Tidak" required/>
-                        Tidak
+                    <label class="option-btn option-no">
+                        <input type="radio" name="warning" value="Tidak" required />
+                        <span>Tidak</span>
                     </label>
                 </div>
             </div>
@@ -114,13 +118,13 @@
             <div class="inspection-row">
                 <span>Uji tanpa penumpang</span>
                 <div class="inspection-options">
-                    <label>
+                    <label class="option-btn option-ok">
                         <input type="radio" name="test" value="OK" required />
-                        OK
+                        <span>OK</span>
                     </label>
-                    <label>
-                        <input type="radio" name="test" value="Tidak" required/>
-                        Tidak
+                    <label class="option-btn option-no">
+                        <input type="radio" name="test" value="Tidak" required />
+                        <span>Tidak</span>
                     </label>
                 </div>
             </div>
@@ -137,13 +141,13 @@
         </div>
 
         <div id="inspectionResult" class="inspection-result">
-            Hasil inspeksi akan muncul di sini.
             <ul id="failedItemsList" class="failed-items-list"></ul>
         </div>
+
         <!-- Submit Button -->
         <div class="inspection-actions">
             <button type="button" id="checkInspection" class="btn-save-inspection">
-                Periksa Hasil →
+                Simpan inspeksi →
             </button>
         </div>
     </div>
@@ -177,7 +181,8 @@
         rideSelect.addEventListener("change", function () {
             const selectedOption = rideSelect.options[rideSelect.selectedIndex];
             if (rideSelect.value !== "") {
-                selectedRideName.textContent = selectedOption.text;
+                const rideName = selectedOption.text.split(" - ")[1];
+                selectedRideName.textContent = rideSelect.value + " · " + rideName;
                 selectedRideImage.src = rideImages[rideSelect.value];
                 selectedRideImage.style.display = "block";
             } 
@@ -200,9 +205,9 @@
         // Menampilkan hasil inspeksi
         function setInspectionResult(message, status) {
             const result = document.getElementById("inspectionResult");
-            result.textContent = message;
+            result.innerHTML = message;
             result.classList.remove("result-success", "result-danger", "result-warning");
-            result.classList.add(status);
+            result.classList.add(status, "is-visible");
         }
 
         document.getElementById("checkInspection")
@@ -320,7 +325,7 @@
                     reports.push(newReport);
                     localStorage.setItem("reports", JSON.stringify(reports));
 
-                    setInspectionResult("TIDAK LAYAK. Laporan kerusakan " + reportId + " berhasil dibuat. Komponen bermasalah: " + failedItems.join(", "), "result-danger");
+                    setInspectionResult("Laporan kerusakan dibuat otomatis. Status wahana: Tutup sementara. Komponen bermasalah: " + failedItems.join(", "), "result-danger");
                 }
                 else {
                     setInspectionResult("LAYAK. Semua pemeriksaan berhasil. Hasil inspeksi berhasil disimpan.", "result-success");

@@ -1,6 +1,6 @@
 @page
 @{
-    ViewData["Title"] = "Pilih Peran";
+    ViewData["Title"] = "Login";
     Layout = null;
 }
 
@@ -9,7 +9,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nusa Adventure Park - Pilih Peran</title>
+    <title>Nusa Adventure Park - Login</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
     <link rel="stylesheet" href="~/css/login.css" />
@@ -38,8 +38,8 @@
                 <span>Nusa Adventure Park</span>
             </div>
             <div class="selection-heading">
-                <h2>Pilih Peran</h2>
-                <p>Masuk langsung sesuai tugas Anda</p>
+                <h2>Login</h2>
+                <p>Masuk sesuai tugas Anda</p>
             </div>
             <div class="mb-3">
                 <label for="userNameInput" class="form-label">Nama Pengguna</label>
@@ -115,7 +115,7 @@
         let selectedRole = "Operator Wahana";
         let selectedRoleKey = "operator";
 
-        // Memilih peran
+        // Memilih akses
         roleCards.forEach(function (card) {
             card.addEventListener("click", function () {
                 roleCards.forEach(function (item) {
@@ -145,7 +145,7 @@
             sessionStorage.setItem("userRole", selectedRoleKey);
             sessionStorage.setItem("userRoleName", selectedRole);
 
-            // Masuk ke halaman sesuai peran
+            // Masuk ke halaman sesuai akses
             window.location.href = selectedPage;
         });
     </script>

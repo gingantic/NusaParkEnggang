@@ -3,25 +3,37 @@
     ViewData["Title"] = "Buat Laporan Kerusakan";
 }
 
-<div class="create-report-container">
-    <!-- Page Heading -->
-    <div class="create-report-heading">
-        <div>
-            <h4>Buat Laporan Kerusakan</h4>
-            <p>Catat kerusakan wahana agar segera ditindaklanjuti oleh teknisi.</p>
-        </div>
-    </div>
-
+<div class="create-report-container page-container">
     <!-- Form Card -->
     <div class="create-report-card">
-        <div class="form-card-heading">
-            <h5>Informasi Kerusakan</h5>
-            <p>Lengkapi informasi berikut dengan benar.</p>
+        <div class="create-report-head">
+            <div>
+                <h4>Laporan Kerusakan</h4>
+            </div>
+            <div class="create-report-head-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4l9 16H3L12 4z"></path>
+                    <path d="M12 10v4M12 17h.01"></path>
+                </svg>
+            </div>
         </div>
+
+        <div class="ride-image report-ride-image">
+            <img id="reportRideImage"
+                src=""
+                alt="Gambar wahana"
+                class="ride-photo"
+                style="display: none;" />
+            <div class="ride-image-overlay">
+                <span class="ride-dot"></span>
+                <span id="reportRideName">Pilih Wahana</span>
+            </div>
+        </div>
+
         <form id="createReportForm">
             <!-- Pilihan Wahana -->
             <div class="form-group-custom">
-                <label for="wahana">Nama Wahana</label>
+                <label for="wahana">Wahana</label>
                 <select id="wahana" class="form-select" required>
                     <option value="">Pilih wahana</option>
                     <option value="W01">W01 - Bianglala Senja</option>
@@ -41,45 +53,54 @@
 
             <!-- Sumber Laporan -->
             <div class="form-group-custom">
-                <label for="sumber">Sumber Laporan</label>
+                <label for="sumber">Sumber</label>
                 <select id="sumber" class="form-select" required>
-                    <option value="">Pilih sumber laporan</option>
-                    <option value="Operator">Operator</option>
+                    <option value="">Pilih sumber</option>
+                    <option value="Inspeksi harian">Inspeksi harian</option>
                     <option value="Pengunjung">Pengunjung</option>
                 </select>
-                <small>
-                    Pilih asal informasi kerusakan yang diterima.
-                </small>
             </div>
 
-            <!-- Deskripsi Kerusakan -->
+            <div class="report-form-row">
+                <!-- Kategori -->
+                <div class="form-group-custom">
+                    <label for="kategori">Kategori</label>
+                    <select id="kategori" class="form-select" required>
+                        <option value="">Pilih kategori</option>
+                        <option value="Mekanik">Mekanik</option>
+                        <option value="Elektrikal">Elektrikal</option>
+                        <option value="Fasilitas">Fasilitas</option>
+                        <option value="Keselamatan">Keselamatan</option>
+                    </select>
+                </div>
+
+                <!-- Tingkat Kerusakan -->
+                <div class="form-group-custom">
+                    <label for="tingkat">Tingkat</label>
+                    <select id="tingkat" class="form-select" required>
+                        <option value="">Pilih tingkat</option>
+                        <option value="Ringan">Ringan</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Berat">Berat</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Catatan -->
             <div class="form-group-custom">
-                <label for="deskripsi">Deskripsi Kerusakan</label>
+                <label for="catatan">Catatan</label>
                 <textarea
-                    id="deskripsi"
+                    id="catatan"
                     class="form-control"
-                    rows="5"
+                    rows="4"
                     placeholder="Jelaskan kerusakan yang ditemukan..."
                     required></textarea>
             </div>
 
-            <!-- Informasi Status -->
-            <div class="report-info-box">
-                <strong>Status awal laporan</strong>
-                <span class="report-status-label">Dilaporkan</span>
-                <p>
-                    Setelah laporan dibuat, teknisi akan melakukan
-                    klasifikasi kategori dan tingkat kerusakan.
-                </p>
-            </div>
-
             <!-- Form Actions -->
             <div class="form-actions">
-                <a asp-page="/Laporan" class="btn-cancel-report">
-                    Batal
-                </a>
                 <button type="submit" class="btn-submit-report">
-                    Kirim Laporan
+                    Kirim laporan ▷
                 </button>
             </div>
         </form>
@@ -89,7 +110,41 @@
 @section Scripts {
     <script>
         const createReportForm = document.getElementById("createReportForm");
-        
+        const wahanaSelect = document.getElementById("wahana");
+        const reportRideImage = document.getElementById("reportRideImage");
+        const reportRideName = document.getElementById("reportRideName");
+
+        const rideImages = {
+            "W01": "/images/bianglala.jpeg",
+            "W02": "/images/kereta.jpeg",
+            "W03": "/images/arung.jpeg",
+            "W04": "/images/kapal.jpeg",
+            "W05": "/images/menara.jpeg",
+            "W06": "/images/komidi.jpeg",
+            "W07": "/images/mobil.jpeg",
+            "W08": "/images/rumah.jpeg",
+            "W09": "/images/cangkir.jpeg",
+            "W10": "/images/mini.jpeg",
+            "W11": "/images/niagara.jpeg",
+            "W12": "/images/gokart.jpeg"
+        };
+
+        // Memperbarui gambar dan nama wahana
+        wahanaSelect.addEventListener("change", function () {
+            const selectedOption = wahanaSelect.options[wahanaSelect.selectedIndex];
+            if (wahanaSelect.value !== "") {
+                const rideName = selectedOption.text.split(" - ")[1];
+                reportRideName.textContent = rideName;
+                reportRideImage.src = rideImages[wahanaSelect.value];
+                reportRideImage.style.display = "block";
+            }
+            else {
+                reportRideName.textContent = "Pilih Wahana";
+                reportRideImage.src = "";
+                reportRideImage.style.display = "none";
+            }
+        });
+
         createReportForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
@@ -103,11 +158,12 @@
             }
 
             // Ambil data dari form
-            const rideSelect = document.getElementById("wahana");
-            const source = document.getElementById("sumber").value;
-            const description = document.getElementById("deskripsi").value.trim();
-            const selectedRide = rideSelect.options[rideSelect.selectedIndex].text;
+            const selectedRide = wahanaSelect.options[wahanaSelect.selectedIndex].text;
             const rideName = selectedRide.split(" - ")[1];
+            const source = document.getElementById("sumber").value;
+            const category = document.getElementById("kategori").value;
+            const severity = document.getElementById("tingkat").value;
+            const description = document.getElementById("catatan").value.trim();
 
             // Ambil laporan yang sebelumnya tersimpan
             const savedReports = JSON.parse(localStorage.getItem("reports") || "[]");
@@ -135,8 +191,8 @@
                 reporterName: sessionStorage.getItem("userName"),
                 reporterRole: sessionStorage.getItem("userRoleName"),
                 description: description,
-                category: "",
-                severity: "",
+                category: category,
+                severity: severity,
                 level: "-",
                 status: "Dilaporkan"
             };

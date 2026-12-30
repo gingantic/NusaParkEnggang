@@ -1,24 +1,25 @@
-/* Halaman Pilih Peran */
+/* Halaman Login */
 .login-page {
     min-height: 100vh;
+    height: auto;
+    overflow: visible;
     background: #f5f6f8;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px;
+    padding: 20px;
 }
 
 .login-wrapper {
     width: 100%;
-    max-width: 1200px;
-    min-height: 650px;
+    max-width: 900px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     background: white;
     border: 1px solid #e5e7eb;
-    border-radius: 28px;
-    padding: 24px;
-    gap: 35px;
+    border-radius: 24px;
+    padding: 18px;
+    gap: 24px;
     overflow: hidden;
 }
 
@@ -26,63 +27,63 @@
 
 .login-illustration {
     background: linear-gradient(145deg, #f59b52, #e66b2d);
-    border-radius: 22px;
-    padding: 36px;
+    border-radius: 18px;
+    padding: 26px;
     color: white;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    min-height: 600px;
+    min-height: 470px;
 }
 
 .illustration-content h1 {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
-    max-width: 430px;
-    margin-bottom: 18px;
+    max-width: 360px;
+    margin-bottom: 12px;
 }
 
 .illustration-content p {
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 430px;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 360px;
     color: rgba(255,255,255,.9);
 }
 
 .staff-image {
     width: 100%;
-    max-height: 370px;
+    max-height: 250px;
     object-fit: contain;
     object-position: bottom center;
-    margin-top: 15px;
+    margin-top: 10px;
 }
 
-/* Panel Pemilihan Peran */
+/* Panel Login */
 
 .login-selection {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 20px 25px;
+    padding: 12px 16px;
 }
 
 .login-brand {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     font-weight: 700;
-    font-size: 18px;
-    margin-bottom: 32px;
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
 .brand-icon {
     background: #ed8742;
     color: white;
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -90,38 +91,38 @@
 }
 
 .selection-heading {
-    text-align: center;
-    margin-bottom: 25px;
+    text-align: left;
+    margin-bottom: 16px;
 }
 
 .selection-heading h2 {
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .selection-heading p {
     color: #6b7280;
-    font-size: 14px;
+    font-size: 12px;
 }
 
-/* Kartu Peran */
+/* Kartu Akses */
 
 .role-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .role-card {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 11px;
     text-align: left;
-    padding: 15px;
+    padding: 10px 12px;
     border: 1px solid #e5e7eb;
-    border-radius: 15px;
+    border-radius: 12px;
     background: #f9fafb;
     cursor: pointer;
     transition: .2s;
@@ -137,9 +138,9 @@
 }
 
 .role-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -175,23 +176,24 @@
 }
 
 .role-info strong {
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .role-info small {
     color: #6b7280;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .role-check {
     display: none;
     background: #e77d3c;
     color: white;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     text-align: center;
-    font-size: 13px;
+    font-size: 11px;
+    line-height: 18px;
 }
 
 .role-card.selected .role-check {
@@ -201,12 +203,13 @@
 /* Tombol Masuk */
 
 .login-button {
-    margin-top: 24px;
-    padding: 13px;
+    margin-top: 16px;
+    padding: 11px;
     border: none;
     border-radius: 10px;
     color: white;
     font-weight: 600;
+    font-size: 13px;
     background: linear-gradient(90deg, #e66b2d, #f49a4e);
     cursor: pointer;
     transition: .2s;
@@ -218,9 +221,9 @@
 
 .priority-link {
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     color: #6b7280;
-    margin-top: 22px;
+    margin-top: 14px;
 }
 
 .priority-link a {
@@ -246,15 +249,15 @@
     }
 
     .login-illustration {
-        min-height: 350px;
+        min-height: 280px;
     }
 
     .staff-image {
-        max-height: 220px;
+        max-height: 170px;
     }
 
     .login-selection {
-        padding: 20px 10px;
+        padding: 12px 8px;
     }
 }
 

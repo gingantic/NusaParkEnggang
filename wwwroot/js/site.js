@@ -13,13 +13,17 @@
     const userName = sessionStorage.getItem("userName");
     const sidebarUserName = document.getElementById("sidebarUserName");
     const sidebarUserRole = document.getElementById("sidebarUserRole");
+    const sidebarUserAvatar = document.getElementById("sidebarUserAvatar");
     if (userName) {
         sidebarUserName.textContent = userName;
         sidebarUserRole.textContent = userRoleName || "Pengguna";
+        if (sidebarUserAvatar) {
+            sidebarUserAvatar.textContent = (userRoleName || userName).charAt(0).toUpperCase();
+        }
     } 
     else {
         sidebarUserName.textContent = "Pengguna";
-        sidebarUserRole.textContent = "Belum memilih peran";
+        sidebarUserRole.textContent = "Belum login";
     }
 
     const headerUserRole = document.getElementById("headerUserRole");
@@ -33,7 +37,7 @@
             sessionStorage.removeItem("userName");
             sessionStorage.removeItem("userRole");
             sessionStorage.removeItem("userRoleName");
-            window.location.href = "/Peran";
+            window.location.href = "/Login";
         });
     }
 });
